@@ -1,0 +1,58 @@
+<div class="cart-page">
+  <h1>Shopping Cart</h1>
+
+  @if (cartService.items().length === 0) {
+    <div class="empty-cart">
+      <div class="empty-icon">&#128722;</div>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added any items yet.</p>
+      <a routerLink="/" class="continue-shopping-btn">Continue Shopping</a>
+    </div>
+  } @else {
+    <div class="cart-layout">
+      <div class="cart-items">
+        @for (item of cartService.items(); track item.id) {
+          <div class="cart-item">
+            <div class="item-image">
+              <img
+                [src]="item.image_url || 'https://via.placeholder.com/100x100?text=Item'"
+                [alt]="item.product_name"
+              />
+            </div>
+            <div class="item-details">
+              <a [routerLink]="['/products', item.product_id]" class="item-name">{{ item.product_name }}</a>
+              <p class="item-price">{{ item.price | currency }} each</p>
+            </div>
+            <div class="item-quantity">
+              <button class="qty-btn" (click)="decrementItem(item.id, item.quantity)">&minus;</button>
+              <span class="qty-value">{{ item.quantity }}</span>
+              <button class="qty-btn" (click)="incrementItem(item.id, item.quantity)">+</button>
+            </div>
+            <div class="item-subtotal">
+              {{ item.price * item.quantity | currency }}
+            </div>
+            <button class="remove-btn" (click)="removeItem(item.id)" title="Remove item">&times;</button>
+          </div>
+        }
+      </div>
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-row">
+          <span>Items ({{ cartService.itemCount() }})</span>
+          <span>{{ cartService.total() | currency }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span class="free-shipping">Free</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span>{{ cartService.total() | currency }}</span>
+        </div>
+        <a routerLink="/checkout" class="checkout-btn">Proceed to Checkout</a>
+        <a routerLink="/" class="continue-link">Continue Shopping</a>
+      </div>
+    </div>
+  }
+</div>

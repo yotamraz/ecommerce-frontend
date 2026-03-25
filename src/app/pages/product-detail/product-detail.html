@@ -1,0 +1,57 @@
+<div class="product-detail-page">
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading product...</p>
+    </div>
+  } @else if (product(); as product) {
+    <a routerLink="/" class="back-link">&larr; Back to Products</a>
+    <div class="product-detail">
+      <div class="product-image">
+        <img
+          [src]="product.image_url || 'https://via.placeholder.com/500x400?text=' + product.name"
+          [alt]="product.name"
+        />
+      </div>
+      <div class="product-info">
+        <h1 class="product-name">{{ product.name }}</h1>
+        <p class="product-price">{{ product.price | currency }}</p>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="stock-info" [class.out-of-stock]="product.stock === 0">
+          @if (product.stock > 0) {
+            <span class="in-stock-dot"></span>
+            {{ product.stock }} in stock
+          } @else {
+            Out of stock
+          }
+        </div>
+        @if (product.stock > 0) {
+          <div class="add-to-cart-section">
+            <div class="quantity-selector">
+              <button class="qty-btn" (click)="decrementQuantity()" [disabled]="quantity() <= 1">&minus;</button>
+              <span class="qty-value">{{ quantity() }}</span>
+              <button class="qty-btn" (click)="incrementQuantity()" [disabled]="quantity() >= product.stock">+</button>
+            </div>
+            <button
+              class="add-to-cart-btn"
+              [class.added]="addedToCart()"
+              (click)="addToCart()"
+              [disabled]="addedToCart()"
+            >
+              @if (addedToCart()) {
+                &#10003; Added to Cart!
+              } @else {
+                Add to Cart
+              }
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="not-found">
+      <h2>Product not found</h2>
+      <a routerLink="/">Go back to products</a>
+    </div>
+  }
+</div>

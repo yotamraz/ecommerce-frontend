@@ -1,0 +1,18 @@
+<header class="navbar">
+  <div class="navbar-inner">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">&#128722;</span>
+      <span class="logo-text">ShopWave</span>
+    </a>
+    <nav class="nav-links">
+      <a routerLink="/" class="nav-link">Products</a>
+      <a routerLink="/cart" class="nav-link cart-link">
+        <span class="cart-icon">&#128722;</span>
+        <span>Cart</span>
+        @if (itemCount() > 0) {
+          <span class="cart-badge">{{ itemCount() }}</span>
+        }
+      </a>
+    </nav>
+  </div>
+</header>
